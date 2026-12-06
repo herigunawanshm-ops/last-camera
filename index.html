@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAST Camera Test</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #111827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h2 { color: #f97316; }
+video {
+  width: 100%;
+  max-width: 500px;
+  background: black;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+button {
+  padding: 14px 22px;
+  margin: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #f97316;
+  color: white;
+  font-weight: bold;
+}
+#status { margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<h2>L.A.S.T Camera Test</h2>
+<p>Pengujian akses kamera belakang</p>
+
+<video id="video" autoplay playsinline></video>
+
+<br>
+<button onclick="startCamera()">BUKA KAMERA</button>
+<button onclick="stopCamera()">TUTUP KAMERA</button>
+
+<p id="status">Kamera belum dijalankan.</p>
+
+<script>
+let stream = null;
+
+async function startCamera() {
+  const status = document.getElementById("status");
+  const video = document.getElementById("video");
+
+  try {
+    stopCamera();
+
+    status.textContent = "Meminta izin kamera...";
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: {
+        facingMode: { exact: "environment" }
+      }
+    });
+
+    video.srcObject = stream;
+    await video.play();
+
+    status.textContent = "BERHASIL: Kamera belakang aktif.";
+  } catch (error) {
+    status.textContent =
+      "GAGAL: " + error.name + " - " + error.message;
+  }
+}
+
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
+
+  document.getElementById("video").srcObject = null;
+}
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAST Camera Test</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #111827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h2 { color: #f97316; }
+video {
+  width: 100%;
+  max-width: 500px;
+  background: black;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+button {
+  padding: 14px 22px;
+  margin: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #f97316;
+  color: white;
+  font-weight: bold;
+}
+#status { margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<h2>L.A.S.T Camera Test</h2>
+<p>Pengujian akses kamera belakang</p>
+
+<video id="video" autoplay playsinline></video>
+
+<br>
+<button onclick="startCamera()">BUKA KAMERA</button>
+<button onclick="stopCamera()">TUTUP KAMERA</button>
+
+<p id="status">Kamera belum dijalankan.</p>
+
+<script>
+let stream = null;
+
+async function startCamera() {
+  const status = document.getElementById("status");
+  const video = document.getElementById("video");
+
+  try {
+    stopCamera();
+
+    status.textContent = "Meminta izin kamera...";
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: {
+        facingMode: { exact: "environment" }
+      }
+    });
+
+    video.srcObject = stream;
+    await video.play();
+
+    status.textContent = "BERHASIL: Kamera belakang aktif.";
+  } catch (error) {
+    status.textContent =
+      "GAGAL: " + error.name + " - " + error.message;
+  }
+}
+
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
+
+  document.getElementById("video").srcObject = null;
+}
+</script>
+
+</body>
+</html>
